@@ -76,6 +76,7 @@ _which are likely to be implemented are moved to a separate Github issue_
   - [ ] Gateways to complex systems i.e. sharepoint
 - [ ] Consider disable request model for DELETE method since a DELETE should
       probably not include a request body?
+- [ ] Think about features of https://www.enterpriseready.io/
 
 ### Meta
 
