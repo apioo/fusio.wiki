@@ -1,6 +1,8 @@
 _Ever growing list of ideas and thoughts how to improve and extend Fusio. Topics_ 
 _which are likely to be implemented are moved to a separate Github issue_
 
+- [ ] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
+      to generate routes/action/schema only based on theses model definitions
 - [ ] Connection/Action register dynamically backend controller
       It would be great if an adapter has the possibility to register an backend 
       controller which is i.e. reachable at /backend/connection/1/controller. 
