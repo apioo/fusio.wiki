@@ -1,6 +1,8 @@
 _Ever growing list of ideas and thoughts how to improve and extend Fusio. Topics_ 
 _which are likely to be implemented are moved to a separate Github issue_
 
+- [ ] We should add an option to generate a slate (https://github.com/lord/slate) 
+      compatible markdown file which contains all information of the API
 - [ ] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
       to generate routes/action/schema only based on theses model definitions
 - [ ] Connection/Action register dynamically backend controller
