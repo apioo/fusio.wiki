@@ -1,8 +1,11 @@
 _Ever growing list of ideas and thoughts how to improve and extend Fusio. Topics_ 
 _which are likely to be implemented are moved to a separate Github issue_
 
-- [ ] We should add an option to generate a slate (https://github.com/lord/slate) 
-      compatible markdown file which contains all information of the API
+### Backend
+
+- [ ] At the moment we have a PHP Class, File, Javascript File and URL Engine we
+      could also add a JSON File engine to simply server static json files for
+      prototypes.
 - [ ] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
       to generate routes/action/schema only based on theses model definitions
 - [ ] Connection/Action register dynamically backend controller
@@ -10,15 +13,45 @@ _which are likely to be implemented are moved to a separate Github issue_
       controller which is i.e. reachable at /backend/connection/1/controller. 
       The adapter provides the complete controller and thus is complete free to 
       implement any kind of logic. We could use that i.e. to handle the OAuth2 
-      callback (#34). 
-- [ ] Add paypal connection
-- [ ] Add generate command which can generate a Fusio deploy file from a swagger
-      spec plus the needed endpoint actions
-- [ ] Add API performance comparision
+      callback (#34).
 - [ ] Think about using always a JWT as access token
 - [ ] Option to disable JWT consumer login (in case we only want to allow OAuth2
       authentication via app key/secret)
 - [ ] Add js activation link
+- [ ] Add option to set the status of an action or connection to disabled so it 
+      can not be changed
+- [ ] Extend API controller test cases to 100%
+- [ ] At the moment it is possible to register the same adapter multiple times.
+      Is this ok or should we add a check which tracks installed adapters?
+- [ ] Consumer login beside GitHub, Facebook, etc. provide a way to support 
+      other login providers i.e. (LDAP)
+- [ ] System export fix sort so that i.e. schemas which refer no other schema
+      are at the top 
+- [x] Add system log where every login and system change is shown
+  - [ ] Add login bruteforce protection. Therefor we must log the ip of every 
+        login attempt
+  - [ ] We should add a limitation to the access token endpoint this would
+        protect also the login
+- [ ] Consider disable request model for DELETE method since a DELETE should
+      probably not include a request body?
+
+### Apps
+
+- [ ] We could build an JS app where a user can only design models and the relations.
+      Based on this we could automatically create the fitting routes, schemas, actions etc.
+- [ ] Maybe we need to handle the idle status in the backend through
+      https://github.com/HackedByChinese/ng-idle
+- [ ] Consumer if access was already granted dont ask the user again instead 
+      redirect the user directly or show the access token. We could add this 
+      logic maybe to the meta lookup response
+- [ ] Test GitHub/Google/Facebook login
+- [ ] Probably add link to the doc to get an access token to send authenticated
+      calls to the api
+- [ ] Write backend in TypeScript JS6 support transition to Angular2
+
+### Adapter
+
+- [ ] Add paypal connection
 - [ ] Add IO connection which provides a way to read and write files from the
       file system. The connection contains a base path. Maybe also for remote 
       systems (FTP/SSH)?
@@ -26,64 +59,28 @@ _which are likely to be implemented are moved to a separate Github issue_
       http://bazaarvoice.github.io/jolt/#Shiftr_Transform_DSL
 - [ ] We could add an action which renders a HTML representation of an action 
       response using the twig engine
-- [ ] Add option to set the status of an action or connection to disabled so it 
-      can not be changed
-- [ ] Extend API controller test cases to 100%
+- [ ] Add OData connection
+
+### Other
+
 - [ ] Checkout whether we can use the eclipse orion file editor 
       (https://orionhub.org) to create a action in js
-- [ ] At the moment it is possible to register the same adapter multiple times.
-      Is this ok or should we add a check which tracks installed adapters?
 - [ ] Simplify creating JSONSchema schemas for the request/response
   - [ ] A option to create a JSONSchema from a database table
   - [ ] A option to create a JSONSchema from a JSON string (see http://jsonschema.net/#/)
 - [ ] Add consumer and documentation protractor tests
-- [ ] Maybe we need to handle the idle status in the backend through
-      https://github.com/HackedByChinese/ng-idle
-- [ ] Consumer if access was already granted dont ask the user again instead 
-      redirect the user directly or show the access token. We could add this 
-      logic maybe to the meta lookup response
-- [ ] Test GitHub/Google/Facebook login
 - [ ] General test. Build an API and use different libraries to test OAuth2 
       interoperability
 - [ ] Add more SDKs which help connecting to a Fusio API
-- [ ] Probably add link to the doc to get an access token to send authenticated
-      calls to the api
-- [ ] Consumer login beside GitHub, Facebook, etc. provide a way to support 
-      other login providers i.e. (LDAP)
-- [ ] System export fix sort so that i.e. schemas which refer no other schema
-      are at the top 
-- [ ] Add general API performance panel where we measure the execution time of 
-      each endpoint
 - [ ] Optimize the way how data is organized. I.e. we could have many actions or 
       schemas, we need a way to group or categorize entries so it is easier to
       organize
-  - [x] Add filter action/schema by route and add link from routes to 
-        action/schema with filtered route id
   - [ ] Probably use https://github.com/nickperkinslondon/angular-bootstrap-nav-tree
-- [ ] Write backend in TypeScript JS6 support transition to Angular2
-  - [x] We have transition to browserify so we could easily use the typescript
-        processor
-- [ ] Add system log where every login and system change is shown
-  - [ ] Add login bruteforce protection. Therefor we must log the ip of every 
-        login attempt
-  - [ ] We should add a limitation to the access token endpoint this would
-        protect also the login
-- [ ] Unify backend filter usage
-- [ ] Schema definitions limitations
-  - [ ] There is no way to add query parameters
-  - [ ] At the moment we only handle the schema for an 200 return. Probably add 
-        possibility to add response schema for other status codes
-- [ ] Build new adapters
-  - [ ] Add OData connection
-  - [ ] ~~Build adapters for popular systems i.e. wordpress/drupal etc.~~
-  - [ ] Gateways to other systems which dont have an API
-  - [ ] Gateways to complex systems i.e. sharepoint
-- [ ] Consider disable request model for DELETE method since a DELETE should
-      probably not include a request body?
 - [ ] Think about features of https://www.enterpriseready.io/
 
 ### Meta
 
+- [ ] Add API performance comparision
 - [ ] Update Fusio tutorial videos to showcase different topics
   - [x] Create API from SQL table
   - [ ] Create API from complex SQL query
@@ -110,6 +107,17 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Archive
 
+- [x] Unify backend filter usage
+- [x] We have transition to browserify so we could easily use the typescript
+      processor
+- [x] Add general API performance panel where we measure the execution time of 
+      each endpoint
+- [x] Add generate command which can generate a Fusio deploy file from a swagger
+      spec plus the needed endpoint actions
+- [x] Schema definitions limitations
+  - [x] There is no way to add query parameters
+  - [x] At the moment we only handle the schema for an 200 return. Probably add 
+        possibility to add response schema for other status codes
 - [ ] ~~Add fusio-project repo which can be simply cloned to create a new project 
       based on Fusio~~ (we have cleaned up the main repo)
 - [x] We need to create a marketplace where all adapters are listed and where
