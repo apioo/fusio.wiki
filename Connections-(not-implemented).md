@@ -10,4 +10,5 @@ The following list contains all protocols/services where we have currently no na
 - hprose (https://github.com/hprose/hprose-php)
 - BRPC (https://github.com/brpc/brpc)
 - CouchDB (https://github.com/doctrine/couchdb-client)
-- Dubbo https://github.com/alibaba/dubbo
+- Dubbo (https://github.com/alibaba/dubbo)
+- OData (http://www.odata.org/)
