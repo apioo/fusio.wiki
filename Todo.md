@@ -3,9 +3,6 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Backend
 
-- [ ] At the moment we have a PHP Class, File, Javascript File and URL Engine we
-      could also add a JSON File engine to simply server static json files for
-      prototypes.
 - [ ] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
       to generate routes/action/schema only based on theses model definitions
 - [ ] Connection/Action register dynamically backend controller
@@ -37,6 +34,8 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Apps
 
+- [ ] Backend Connection add button to ping the remote service to check whether the 
+      connection is available
 - [ ] We could build an JS app where a user can only design models and the relations.
       Based on this we could automatically create the fitting routes, schemas, actions etc.
 - [ ] Maybe we need to handle the idle status in the backend through
@@ -52,14 +51,10 @@ _which are likely to be implemented are moved to a separate Github issue_
 ### Adapter
 
 - [ ] Add paypal connection
-- [ ] Add IO connection which provides a way to read and write files from the
-      file system. The connection contains a base path. Maybe also for remote 
-      systems (FTP/SSH)?
 - [ ] Add action which can transform the response of an action using JOLT
       http://bazaarvoice.github.io/jolt/#Shiftr_Transform_DSL
 - [ ] We could add an action which renders a HTML representation of an action 
       response using the twig engine
-- [ ] Add OData connection
 
 ### Other
 
@@ -107,6 +102,12 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Archive
 
+- [x] Add IO connection which provides a way to read and write files from the
+      file system. The connection contains a base path. Maybe also for remote 
+      systems (FTP/SSH)?
+- [x] At the moment we have a PHP Class, File, Javascript File and URL Engine we
+      could also add a JSON File engine to simply server static json files for
+      prototypes.
 - [x] Unify backend filter usage
 - [x] We have transition to browserify so we could easily use the typescript
       processor
