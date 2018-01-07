@@ -3,6 +3,10 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Backend
 
+- [ ] Add web hook support: API admins can create web hooks and users can register
+      on those web hooks. Basically this is a name and description. 3rd party developers
+      can register on those webhooks through Fusio. The user only has to trigger 
+      the webhook inside an action
 - [ ] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
       to generate routes/action/schema only based on theses model definitions
 - [ ] Connection/Action register dynamically backend controller
