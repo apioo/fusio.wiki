@@ -3,10 +3,6 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Backend
 
-- [ ] Add web hook support: API admins can create web hooks and users can register
-      on those web hooks. Basically this is a name and description. 3rd party developers
-      can register on those webhooks through Fusio. The user only has to trigger 
-      the webhook inside an action
 - [ ] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
       to generate routes/action/schema only based on theses model definitions
 - [ ] Connection/Action register dynamically backend controller
@@ -15,7 +11,6 @@ _which are likely to be implemented are moved to a separate Github issue_
       The adapter provides the complete controller and thus is complete free to 
       implement any kind of logic. We could use that i.e. to handle the OAuth2 
       callback (#34).
-- [ ] Think about using always a JWT as access token
 - [ ] Option to disable JWT consumer login (in case we only want to allow OAuth2
       authentication via app key/secret)
 - [ ] Add js activation link
@@ -24,8 +19,6 @@ _which are likely to be implemented are moved to a separate Github issue_
 - [ ] Extend API controller test cases to 100%
 - [ ] At the moment it is possible to register the same adapter multiple times.
       Is this ok or should we add a check which tracks installed adapters?
-- [ ] Consumer login beside GitHub, Facebook, etc. provide a way to support 
-      other login providers i.e. (LDAP)
 - [ ] System export fix sort so that i.e. schemas which refer no other schema
       are at the top 
 - [x] Add system log where every login and system change is shown
@@ -54,7 +47,6 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Adapter
 
-- [ ] Add paypal connection
 - [ ] Add action which can transform the response of an action using JOLT
       http://bazaarvoice.github.io/jolt/#Shiftr_Transform_DSL
 - [ ] We could add an action which renders a HTML representation of an action 
@@ -106,6 +98,14 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Archive
 
+- [x] Add paypal connection
+- [x] Consumer login beside GitHub, Facebook, etc. provide a way to support 
+      other login providers i.e. (LDAP)
+- [x] Think about using always a JWT as access token
+- [x] Add web hook support: API admins can create web hooks and users can register
+      on those web hooks. Basically this is a name and description. 3rd party developers
+      can register on those webhooks through Fusio. The user only has to trigger 
+      the webhook inside an action
 - [x] Add IO connection which provides a way to read and write files from the
       file system. The connection contains a base path. Maybe also for remote 
       systems (FTP/SSH)?
