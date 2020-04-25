@@ -46,7 +46,9 @@ _which are likely to be implemented are moved to a separate Github issue_
 ### Adapter
 
 - [ ] Add action which can transform the response of an action using JOLT
-      http://bazaarvoice.github.io/jolt/#Shiftr_Transform_DSL
+      https://github.com/bazaarvoice/jolt
+- [ ] We could also support JSON Path, this means we would need to create an action
+      which invokes an action after transformation
 - [ ] We could add an action which renders a HTML representation of an action 
       response using the twig engine
 
@@ -54,9 +56,7 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 - [ ] Checkout whether we can use the eclipse orion file editor 
       (https://orionhub.org) to create a action in js
-- [ ] Simplify creating JSONSchema schemas for the request/response
-  - [ ] A option to create a JSONSchema from a database table
-  - [ ] A option to create a JSONSchema from a JSON string (see http://jsonschema.net/#/)
+- [ ] We can also checkout whether we could use a hosted visual studio code version
 - [ ] Add consumer and documentation protractor tests
 - [ ] General test. Build an API and use different libraries to test OAuth2 
       interoperability
@@ -96,6 +96,9 @@ _which are likely to be implemented are moved to a separate Github issue_
 
 ### Archive
 
+- [x] Simplify creating JSONSchema schemas for the request/response (we have created actions for this)
+  - [x] A option to create a JSONSchema from a database table
+  - [x] A option to create a JSONSchema from a JSON string (see http://jsonschema.net/#/)
 - [x] Maybe we can build a generator which uses the JSON format of https://github.com/typicode/json-server
       to generate routes/action/schema only based on theses model definitions.
       We have done this at: https://generate.apioo.de/
