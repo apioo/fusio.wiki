@@ -6,7 +6,6 @@ The following list contains all protocols/services where we have currently no na
 - GRPC
 - ZeroMQ
 - MQTT (http://mqtt.org/)
-- Thrift (http://thrift.apache.org/)
 - hprose (https://github.com/hprose/hprose-php)
 - BRPC (https://github.com/brpc/brpc)
 - CouchDB (https://github.com/doctrine/couchdb-client)
